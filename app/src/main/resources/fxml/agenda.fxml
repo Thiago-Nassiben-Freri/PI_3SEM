@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Tela Agenda (protótipo 07, simplificado): agendamentos de um dia -->
+<!-- Tela Agenda (protótipo 07, simplificado): todos os agendamentos, com filtro por dia -->
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.pi3sem.desktop.controller.AgendaController"
@@ -26,12 +26,13 @@
         </font>
     </Label>
 
-    <!-- Escolha do dia à esquerda, botão principal à direita -->
+    <!-- Filtro por dia à esquerda, botão principal à direita -->
     <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Todos" onAction="#todos" prefHeight="35" />
         <Button text="◀" onAction="#diaAnterior" prefHeight="35" />
         <Button text="Hoje" onAction="#hoje" prefHeight="35" />
         <Button text="▶" onAction="#proximoDia" prefHeight="35" />
-        <DatePicker fx:id="dpData" prefHeight="35" />
+        <DatePicker fx:id="dpData" promptText="Filtrar por dia" prefHeight="35" />
         <Region HBox.hgrow="ALWAYS" />
         <Button text="Novo agendamento" onAction="#novo" prefHeight="35" styleClass="texto-invertido"
                 style="-fx-background-color: -petvax-acao;">
@@ -43,7 +44,7 @@
 
     <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colHora" text="Horário" prefWidth="80" />
+            <TableColumn fx:id="colDataHora" text="Data e hora" prefWidth="130" />
             <TableColumn fx:id="colAnimal" text="Animal" prefWidth="140" />
             <TableColumn fx:id="colTutor" text="Tutor" prefWidth="160" />
             <TableColumn fx:id="colVacina" text="Vacina" prefWidth="140" />

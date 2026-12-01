@@ -29,7 +29,7 @@ public class AgendaController {
     private static final double LARGURA_FORM = 520;
     private static final double ALTURA_FORM = 650;
 
-    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter FORMATO_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final DateTimeFormatter FORMATO_API = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
 
     @FXML
@@ -39,7 +39,7 @@ public class AgendaController {
     private TableView<Agendamento> tabela;
 
     @FXML
-    private TableColumn<Agendamento, String> colHora;
+    private TableColumn<Agendamento, String> colDataHora;
 
     @FXML
     private TableColumn<Agendamento, String> colAnimal;
@@ -63,16 +63,13 @@ public class AgendaController {
     public void initialize() {
         // Os dados de animal, tutor e vacina estão "dentro" do agendamento, por isso cada
         // coluna monta o seu texto
-        colHora.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDataHora().format(FORMATO_HORA)));
+        colDataHora.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDataHora().format(FORMATO_DATA_HORA)));
         colAnimal.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPet().getNome()));
         colTutor.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPet().getTutor().getNome()));
         colVacina.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getVacina().getNome()));
         colStatus.setCellValueFactory(c -> new SimpleStringProperty(textoStatus(c.getValue().getStatus())));
         colObservacao.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getObservacao()));
-        tabela.setPlaceholder(new Label("Nenhum agendamento neste dia."));
-
-        // Sempre que o dia mudar, recarrega a lista
-        dpData.setValue(LocalDate.now());
+        // Começa sem filtro (todos os agendamentos). Ao escolher um dia, a lista é filtrada
         dpData.valueProperty().addListener((obs, antigo, novo) -> carregarAgendamentos());
 
         carregarAgendamentos();
@@ -80,7 +77,8 @@ public class AgendaController {
 
     @FXML
     public void diaAnterior() {
-        dpData.setValue(dpData.getValue().minusDays(1));
+        LocalDate dia = dpData.getValue() != null ? dpData.getValue() : LocalDate.now();
+        dpData.setValue(dia.minusDays(1));
     }
 
     @FXML
@@ -90,22 +88,35 @@ public class AgendaController {
 
     @FXML
     public void proximoDia() {
-        dpData.setValue(dpData.getValue().plusDays(1));
+        LocalDate dia = dpData.getValue() != null ? dpData.getValue() : LocalDate.now();
+        dpData.setValue(dia.plusDays(1));
+    }
+
+    // Limpa o filtro de dia e volta a mostrar todos os agendamentos
+    @FXML
+    public void todos() {
+        dpData.setValue(null);
     }
 
     private void carregarAgendamentos() {
         LocalDate dia = dpData.getValue();
+        String caminho;
         if (dia == null) {
-            return;
+            // Sem dia escolhido: a API devolve todos, em ordem de data e hora
+            caminho = "/agendamentos";
+            tabela.setPlaceholder(new Label("Nenhum agendamento cadastrado."));
+        } else {
+            // Com dia escolhido: a API filtra do início ao fim do dia
+            String inicio = dia.atStartOfDay().format(FORMATO_API);
+            String fim = dia.atTime(23, 59, 59).format(FORMATO_API);
+            caminho = "/agendamentos?inicio=" + inicio + "&fim=" + fim;
+            tabela.setPlaceholder(new Label("Nenhum agendamento neste dia."));
         }
-        // A API filtra por período: do início ao fim do dia escolhido
-        String inicio = dia.atStartOfDay().format(FORMATO_API);
-        String fim = dia.atTime(23, 59, 59).format(FORMATO_API);
         lblMensagem.setText("");
 
         new Thread(() -> {
             try {
-                String json = ApiService.get("/agendamentos?inicio=" + inicio + "&fim=" + fim);
+                String json = ApiService.get(caminho);
                 Agendamento[] agendamentos = ApiService.getMapper().readValue(json, Agendamento[].class);
                 Platform.runLater(() -> tabela.getItems().setAll(agendamentos));
             } catch (Exception e) {
