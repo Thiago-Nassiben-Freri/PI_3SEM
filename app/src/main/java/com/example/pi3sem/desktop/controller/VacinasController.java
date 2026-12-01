@@ -1,33 +1,67 @@
 package com.example.pi3sem.desktop.controller;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 import com.example.pi3sem.desktop.Tema;
 import com.example.pi3sem.desktop.model.ProximaDose;
+import com.example.pi3sem.desktop.model.Vacina;
 import com.example.pi3sem.desktop.service.ApiService;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 /**
- * Controla a tela de consulta e gerenciamento de vacinas.
+ * Controla a tela de vacinas: catálogo de vacinas e doses próximas ou vencidas.
  */
 public class VacinasController {
     // Tamanho padrão da janela de cadastro, para todos os campos aparecerem sem cortar
     private static final double LARGURA_FORM = 520;
     private static final double ALTURA_FORM = 650;
 
+    // O que a tela está mostrando
+    private static final String CATALOGO = "CATALOGO";
+    private static final String PROXIMAS = "PROXIMAS";
+    private static final String VENCIDAS = "VENCIDAS";
+
     @FXML
     private Label lblFiltro;
     @FXML
-    private TableView<ProximaDose> tabela;
+    private Button btnNovaVacina;
+    @FXML
+    private HBox boxAcoesCatalogo;
+    @FXML
+    private Label lblMensagem;
+
+    // Catálogo
+    @FXML
+    private TableView<Vacina> tabelaCatalogo;
+    @FXML
+    private TableColumn<Vacina, String> colNome;
+    @FXML
+    private TableColumn<Vacina, String> colTipo;
+    @FXML
+    private TableColumn<Vacina, String> colDosagem;
+    @FXML
+    private TableColumn<Vacina, Integer> colPeriodicidade;
+    @FXML
+    private TableColumn<Vacina, String> colFabricante;
+
+    // Doses
+    @FXML
+    private TableView<ProximaDose> tabelaDoses;
     @FXML
     private TableColumn<ProximaDose, String> colAnimal;
     @FXML
@@ -42,16 +76,23 @@ public class VacinasController {
     private TableColumn<ProximaDose, String> colProxima;
     @FXML
     private TableColumn<ProximaDose, String> colSituacao;
-    @FXML
-    private Label lblMensagem;
 
     private DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    // Guarda qual lista está sendo mostrada, para recarregar a mesma depois de salvar
-    private String caminhoAtual = "/aplicacoes/proximas-doses";
+    // Guarda o que está sendo mostrado, para recarregar a mesma lista depois de salvar
+    private String modo = CATALOGO;
 
     @FXML
     public void initialize() {
+        // Colunas do catálogo
+        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colDosagem.setCellValueFactory(new PropertyValueFactory<>("dosagem"));
+        colPeriodicidade.setCellValueFactory(new PropertyValueFactory<>("periodicidadeDias"));
+        colFabricante.setCellValueFactory(new PropertyValueFactory<>("fabricante"));
+        tabelaCatalogo.setPlaceholder(new Label("Nenhuma vacina cadastrada. Clique em Nova vacina."));
+
+        // Colunas das doses
         colAnimal.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPet()));
         colTutor.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTutor()));
         colVacina.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getVacina()));
@@ -78,46 +119,122 @@ public class VacinasController {
         });
         colSituacao.setCellValueFactory(c -> new SimpleStringProperty(textoSituacao(c.getValue())));
 
-        carregarDoses();
+        // A tela abre mostrando o catálogo
+        mostrar(CATALOGO);
+    }
+
+    @FXML
+    private void catalogo() {
+        mostrar(CATALOGO);
     }
 
     @FXML
     private void proximas() {
-        caminhoAtual = "/aplicacoes/proximas-doses";
-        carregarDoses();
+        mostrar(PROXIMAS);
     }
 
     @FXML
     private void vencidas() {
-        caminhoAtual = "/aplicacoes/vencidas";
-        carregarDoses();
+        mostrar(VENCIDAS);
+    }
+
+    @FXML
+    private void novaVacina() {
+        abrirFormularioVacina(null);
+    }
+
+    @FXML
+    private void editarVacina() {
+        Vacina selecionada = tabelaCatalogo.getSelectionModel().getSelectedItem();
+        if (selecionada == null) {
+            lblMensagem.setText("Selecione uma vacina na tabela.");
+            return;
+        }
+        abrirFormularioVacina(selecionada);
+    }
+
+    @FXML
+    private void excluirVacina() {
+        Vacina selecionada = tabelaCatalogo.getSelectionModel().getSelectedItem();
+        if (selecionada == null) {
+            lblMensagem.setText("Selecione uma vacina na tabela.");
+            return;
+        }
+
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        Tema.configurarDialogo(alerta.getDialogPane());
+        alerta.setTitle("Excluir vacina");
+        alerta.setHeaderText("Deseja excluir a vacina " + selecionada.getNome() + "?");
+        Optional<ButtonType> resposta = alerta.showAndWait();
+        if (resposta.isEmpty() || resposta.get() != ButtonType.OK) {
+            return;
+        }
+
+        lblMensagem.setText("");
+        new Thread(() -> {
+            try {
+                ApiService.delete("/vacinas/" + selecionada.getIdVacina());
+                Platform.runLater(() -> carregar());
+            } catch (Exception e) {
+                // Ex.: vacina que já foi aplicada em algum animal pode não ser excluída
+                Platform.runLater(() -> lblMensagem.setText(e.getMessage()));
+            }
+        }).start();
     }
 
     @FXML
     private void registrarAplicacao() {
-        abrirJanela("/fxml/aplicacao-form.fxml", "Registrar aplicação");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/aplicacao-form.fxml"));
+            criarJanela(loader, "Registrar aplicação").showAndWait();
+            carregar();
+        } catch (Exception e) {
+            lblMensagem.setText("Não foi possível abrir a janela.");
+        }
     }
 
-    @FXML
-    private void abrirCatalogo() {
-        abrirJanela("/fxml/vacina-catalogo.fxml", "Catálogo de vacinas");
-    }
+    // Troca o que aparece na tela: catálogo ou doses
+    private void mostrar(String novoModo) {
+        modo = novoModo;
+        boolean catalogo = modo.equals(CATALOGO);
 
-    // Busca a lista na API e preenche a tabela
-    private void carregarDoses() {
-        lblMensagem.setText("");
-        if (caminhoAtual.equals("/aplicacoes/vencidas")) {
+        tabelaCatalogo.setVisible(catalogo);
+        tabelaCatalogo.setManaged(catalogo);
+        boxAcoesCatalogo.setVisible(catalogo);
+        boxAcoesCatalogo.setManaged(catalogo);
+        btnNovaVacina.setVisible(catalogo);
+        btnNovaVacina.setManaged(catalogo);
+        tabelaDoses.setVisible(!catalogo);
+        tabelaDoses.setManaged(!catalogo);
+
+        if (catalogo) {
+            lblFiltro.setText("Mostrando: catálogo de vacinas");
+        } else if (modo.equals(VENCIDAS)) {
             lblFiltro.setText("Mostrando: doses vencidas");
+            tabelaDoses.setPlaceholder(new Label("Nenhuma dose vencida."));
         } else {
             lblFiltro.setText("Mostrando: próximas doses");
+            tabelaDoses.setPlaceholder(new Label("Nenhuma dose prevista para os próximos dias."));
         }
+        carregar();
+    }
 
-        String caminho = caminhoAtual;
+    // Busca na API a lista do que está sendo mostrado e preenche a tabela certa
+    private void carregar() {
+        lblMensagem.setText("");
+        String modoAtual = modo;
         new Thread(() -> {
             try {
-                String json = ApiService.get(caminho);
-                ProximaDose[] doses = ApiService.getMapper().readValue(json, ProximaDose[].class);
-                Platform.runLater(() -> tabela.getItems().setAll(doses));
+                if (modoAtual.equals(CATALOGO)) {
+                    String json = ApiService.get("/vacinas");
+                    Vacina[] vacinas = ApiService.getMapper().readValue(json, Vacina[].class);
+                    Platform.runLater(() -> tabelaCatalogo.getItems().setAll(vacinas));
+                } else {
+                    String caminho = modoAtual.equals(VENCIDAS) ? "/aplicacoes/vencidas" : "/aplicacoes/proximas-doses";
+                    String json = ApiService.get(caminho);
+                    ProximaDose[] doses = ApiService.getMapper().readValue(json, ProximaDose[].class);
+                    Platform.runLater(() -> tabelaDoses.getItems().setAll(doses));
+                }
             } catch (Exception e) {
                 Platform.runLater(() -> lblMensagem.setText(e.getMessage()));
             }
@@ -142,24 +259,28 @@ public class VacinasController {
         return situacao;
     }
 
-    // Abre um pop-up e, quando ele fechar, recarrega a lista
-    private void abrirJanela(String arquivoFxml, String titulo) {
+    // Abre o formulário de vacina. vacina = null significa novo cadastro
+    private void abrirFormularioVacina(Vacina vacina) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(arquivoFxml));
-            Stage janela = new Stage();
-            janela.setTitle(titulo);
-            janela.initModality(Modality.APPLICATION_MODAL); // trava a tela de trás até fechar
-            // Só os formulários de cadastro ganham o tamanho maior; o catálogo mantém o tamanho dele
-            if (arquivoFxml.endsWith("-form.fxml")) {
-                janela.setScene(Tema.criarCena(loader.load(), LARGURA_FORM, ALTURA_FORM));
-            } else {
-                janela.setScene(Tema.criarCena(loader.load()));
-            }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/vacina-form.fxml"));
+            Stage janela = criarJanela(loader, vacina == null ? "Nova vacina" : "Editar vacina");
+
+            VacinaFormController form = loader.getController();
+            form.setVacina(vacina);
 
             janela.showAndWait();
-            carregarDoses();
+            carregar(); // recarrega a lista depois de fechar
         } catch (Exception e) {
-            lblMensagem.setText("Não foi possível abrir a janela.");
+            lblMensagem.setText("Não foi possível abrir o formulário.");
         }
+    }
+
+    // Cria o pop-up com o tamanho padrão dos formulários
+    private Stage criarJanela(FXMLLoader loader, String titulo) throws Exception {
+        Stage janela = new Stage();
+        janela.setTitle(titulo);
+        janela.initModality(Modality.APPLICATION_MODAL); // trava a tela de trás até fechar
+        janela.setScene(Tema.criarCena(loader.load(), LARGURA_FORM, ALTURA_FORM));
+        return janela;
     }
 }

@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<!-- Tela Vacinas: abre no catálogo; Próximas e Vencidas mostram as doses dos animais -->
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.pi3sem.desktop.controller.VacinasController"
@@ -25,13 +26,14 @@
         </font>
     </Label>
 
-    <!-- Filtros à esquerda, botões de ação à direita -->
+    <!-- O que mostrar à esquerda, botões de cadastro à direita -->
     <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Catálogo" onAction="#catalogo" prefHeight="35" />
         <Button text="Próximas" onAction="#proximas" prefHeight="35" />
         <Button text="Vencidas" onAction="#vencidas" prefHeight="35" />
         <Label fx:id="lblFiltro" styleClass="texto-titulo" />
         <Region HBox.hgrow="ALWAYS" />
-        <Button text="Catálogo de vacinas" onAction="#abrirCatalogo" prefHeight="35" />
+        <Button fx:id="btnNovaVacina" text="Nova vacina" onAction="#novaVacina" prefHeight="35" />
         <Button text="Registrar aplicação" onAction="#registrarAplicacao" prefHeight="35" styleClass="texto-invertido"
                 style="-fx-background-color: -petvax-acao;">
             <font>
@@ -40,8 +42,19 @@
         </Button>
     </HBox>
 
-    <!-- Tabela ocupa o espaço que sobrar -->
-    <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+    <!-- Catálogo de vacinas (aparece ao abrir a tela) -->
+    <TableView fx:id="tabelaCatalogo" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNome" text="Nome" prefWidth="200" />
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="160" />
+            <TableColumn fx:id="colDosagem" text="Dosagem" prefWidth="110" />
+            <TableColumn fx:id="colPeriodicidade" text="Periodicidade (dias)" prefWidth="160" />
+            <TableColumn fx:id="colFabricante" text="Fabricante" prefWidth="180" />
+        </columns>
+    </TableView>
+
+    <!-- Próximas doses ou doses vencidas (escondida até clicar em Próximas ou Vencidas) -->
+    <TableView fx:id="tabelaDoses" VBox.vgrow="ALWAYS" visible="false" managed="false">
         <columns>
             <TableColumn fx:id="colAnimal" text="Animal" prefWidth="130" />
             <TableColumn fx:id="colTutor" text="Tutor" prefWidth="160" />
@@ -53,5 +66,11 @@
         </columns>
     </TableView>
 
-    <Label fx:id="lblMensagem" styleClass="texto-erro" />
+    <!-- Ações sobre a vacina selecionada no catálogo -->
+    <HBox fx:id="boxAcoesCatalogo" spacing="10">
+        <Button text="Editar" onAction="#editarVacina" prefHeight="35" />
+        <Button text="Excluir" onAction="#excluirVacina" prefHeight="35" />
+    </HBox>
+
+    <Label fx:id="lblMensagem" styleClass="texto-erro" wrapText="true" />
 </VBox>
