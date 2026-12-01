@@ -8,7 +8,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.ToggleButton;
 
-public final class Tema {
+/**
+ * Aplica o tema visual das telas JavaFX.
+ */
+public class Tema {
     private static final String CSS = Tema.class.getResource("/css/tema.css").toExternalForm();
     private static final PseudoClass ESCURO = PseudoClass.getPseudoClass("escuro");
     private static final String CHAVE = "modoEscuro";

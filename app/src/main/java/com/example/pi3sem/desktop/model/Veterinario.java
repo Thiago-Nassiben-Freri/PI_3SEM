@@ -1,6 +1,8 @@
 package com.example.pi3sem.desktop.model;
 
-// Veterinário (o id é o mesmo id do usuário)
+/**
+ * Representa um veterinário exibido pela interface desktop.
+ */
 public class Veterinario {
 
     private Integer id;

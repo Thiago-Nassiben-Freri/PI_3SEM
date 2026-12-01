@@ -3,6 +3,9 @@ package com.example.pi3sem.desktop.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * Representa uma aplicação de vacina exibida pela interface desktop.
+ */
 // Registro de uma vacina aplicada em um animal
 public class AplicacaoVacina {
 

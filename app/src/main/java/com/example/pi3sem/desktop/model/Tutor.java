@@ -1,5 +1,8 @@
 package com.example.pi3sem.desktop.model;
 
+/**
+ * Representa um tutor exibido pela interface desktop.
+ */
 // Tutor do animal (quem recebe as notificações)
 public class Tutor {
 

@@ -16,8 +16,9 @@ import javafx.scene.control.TableView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-// Tela de vacinas: lista as próximas doses ou as vencidas, e abre
-// o formulário de aplicação e o catálogo de vacinas.
+/**
+ * Controla a tela de consulta e gerenciamento de vacinas.
+ */
 public class VacinasController {
     // Tamanho padrão da janela de cadastro, para todos os campos aparecerem sem cortar
     private static final double LARGURA_FORM = 520;

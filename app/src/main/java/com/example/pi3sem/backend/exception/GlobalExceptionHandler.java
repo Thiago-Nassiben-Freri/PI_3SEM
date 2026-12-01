@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+/**
+ * Converte exceções da aplicação em respostas HTTP padronizadas.
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

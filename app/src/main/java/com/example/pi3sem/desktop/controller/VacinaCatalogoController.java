@@ -18,7 +18,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-// Pop-up com a lista de vacinas do catálogo: novo, editar e excluir.
+/**
+ * Controla a seleção de vacinas no catálogo.
+ */
 public class VacinaCatalogoController {
     // Tamanho padrão da janela de cadastro, para todos os campos aparecerem sem cortar
     private static final double LARGURA_FORM = 520;

@@ -11,7 +11,9 @@ import com.example.pi3sem.backend.model.Pet;
 import com.example.pi3sem.backend.model.StatusAgendamento;
 import com.example.pi3sem.backend.model.Telefone;
 
-// Junta as informações de várias entidades para a tela de Prontuário (RF06)
+/**
+ * Monta os dados do prontuário de um pet.
+ */
 @Service
 public class ProntuarioService {
 

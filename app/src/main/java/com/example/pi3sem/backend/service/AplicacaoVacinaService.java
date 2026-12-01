@@ -18,7 +18,10 @@ import com.example.pi3sem.backend.model.StatusAgendamento;
 import com.example.pi3sem.backend.model.Vacina;
 import com.example.pi3sem.backend.repository.AplicacaoVacinaRepository;
 
-@Service
+/**
+ * Centraliza as regras de negócio das aplicações de vacinas.
+ */
+@Service 
 public class AplicacaoVacinaService {
 
     // Usados quando o filtro de período não é informado

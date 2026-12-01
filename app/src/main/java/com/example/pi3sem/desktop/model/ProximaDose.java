@@ -2,6 +2,10 @@ package com.example.pi3sem.desktop.model;
 
 import java.time.LocalDate;
 
+/**
+ * Representa a próxima dose prevista para um pet.
+ */
+
 // Próxima dose de uma vacina (GET /aplicacoes/proximas-doses e /vencidas)
 // situacao: VENCIDA, PROXIMA ou EM_DIA
 public class ProximaDose {

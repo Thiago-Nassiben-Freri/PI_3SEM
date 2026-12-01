@@ -2,7 +2,9 @@ package com.example.pi3sem.desktop.model;
 
 import java.util.List;
 
-// Dados do usuário que a API devolve no login (POST /auth/login)
+/**
+ * Representa os dados do usuário autenticado na interface desktop.
+ */
 public class UsuarioLogado {
 
     private Integer idUsuario;

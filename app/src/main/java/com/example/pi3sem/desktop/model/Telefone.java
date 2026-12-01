@@ -1,6 +1,8 @@
 package com.example.pi3sem.desktop.model;
 
-// Telefone de um tutor
+/**
+ * Representa um telefone exibido pela interface desktop.
+ */
 public class Telefone {
 
     private Integer idTelefone;

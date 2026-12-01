@@ -10,7 +10,9 @@ import org.springframework.stereotype.Service;
 import com.example.pi3sem.backend.dto.RelatorioVacinacaoDTO;
 import com.example.pi3sem.backend.model.StatusAgendamento;
 
-// Relatórios básicos: vacinações realizadas, agendadas e pendentes (macrofunção do escopo)
+/**
+ * Gera os dados usados pelos relatórios de vacinação.
+ */
 @Service
 public class RelatorioService {
 

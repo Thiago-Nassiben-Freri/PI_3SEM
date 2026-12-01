@@ -11,6 +11,9 @@ import com.example.pi3sem.backend.dto.UsuarioLogadoDTO;
 import com.example.pi3sem.backend.security.UsuarioAutenticado;
 import com.example.pi3sem.backend.service.AuthService;
 
+/**
+ * Expõe as operações REST de autenticação.
+ */
 @RestController
 @RequestMapping("/auth")
 public class AuthController {

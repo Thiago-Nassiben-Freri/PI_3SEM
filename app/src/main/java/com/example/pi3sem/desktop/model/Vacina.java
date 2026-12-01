@@ -1,6 +1,8 @@
 package com.example.pi3sem.desktop.model;
 
-// Vacina do catálogo
+/**
+ * Representa uma vacina exibida pela interface desktop.
+ */
 public class Vacina {
 
     private Integer idVacina;

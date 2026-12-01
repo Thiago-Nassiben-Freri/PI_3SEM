@@ -1,5 +1,8 @@
 package com.example.pi3sem.desktop.model;
 
+/**
+ * Representa uma espécie exibida pela interface desktop.
+ */
 // Espécie do animal (cão, gato...)
 public class Especie {
 

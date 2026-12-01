@@ -2,7 +2,9 @@ package com.example.pi3sem.desktop.model;
 
 import java.util.List;
 
-// Resumo da tela Início (GET /dashboard/resumo)
+/**
+ * Reúne os indicadores exibidos no painel da interface desktop.
+ */
 public class Dashboard {
 
     private long totalPets;

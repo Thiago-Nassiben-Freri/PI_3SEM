@@ -13,7 +13,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-// Formulário de tutor (pop-up): serve para cadastrar e para editar.
+/**
+ * Formulário desktop para cadastrar ou editar um tutor.
+ */
 public class TutorFormController {
 
     @FXML
@@ -42,6 +44,11 @@ public class TutorFormController {
     private String telefoneOriginal = "";
 
     // Chamado pela tela de tutores logo depois de carregar o formulário
+    /**
+     * Preenche o formulário para edição ou prepara um novo cadastro.
+     *
+     * @param tutor tutor a editar, ou {@code null} para criar um novo registro
+     */
     public void setTutor(Tutor tutor) {
         this.tutor = tutor;
         if (tutor == null) {

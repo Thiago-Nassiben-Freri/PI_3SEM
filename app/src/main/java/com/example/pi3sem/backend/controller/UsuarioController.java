@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.pi3sem.backend.model.Usuario;
 import com.example.pi3sem.backend.service.UsuarioService;
 
+/**
+ * Expõe operações REST relacionadas aos usuários.
+ */
 // Usuários são criados por POST /veterinarios ou POST /admins
 @RestController
 @RequestMapping("/usuarios")

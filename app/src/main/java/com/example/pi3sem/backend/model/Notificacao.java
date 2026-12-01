@@ -13,6 +13,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa uma notificação enviada ou agendada pelo sistema.
+ */
 @Entity
 @Table(name = "notificacao")
 public class Notificacao {

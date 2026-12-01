@@ -19,6 +19,9 @@ import com.example.pi3sem.backend.service.PetService;
 import com.example.pi3sem.backend.service.TelefoneService;
 import com.example.pi3sem.backend.service.TutorService;
 
+/**
+ * Expõe operações REST relacionadas aos tutores.
+ */
 @RestController
 @RequestMapping("/tutores")
 public class TutorController {

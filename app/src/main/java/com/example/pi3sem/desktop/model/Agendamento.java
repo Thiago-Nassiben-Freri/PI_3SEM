@@ -2,6 +2,9 @@ package com.example.pi3sem.desktop.model;
 
 import java.time.LocalDateTime;
 
+/**
+ * Representa um agendamento exibido pela interface desktop.
+ */
 // Agendamento de vacinação
 // status: AGENDADO, CONFIRMADO, REALIZADO ou CANCELADO
 public class Agendamento {

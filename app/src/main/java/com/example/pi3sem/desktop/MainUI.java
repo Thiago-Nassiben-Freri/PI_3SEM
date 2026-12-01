@@ -5,6 +5,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
 
+/**
+ * Inicializa e inicia a interface gráfica desktop do PetVax.
+ */
 public class MainUI extends Application{
     
     @Override 

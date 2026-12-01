@@ -1,5 +1,8 @@
 package com.example.pi3sem.desktop.model;
 
+/**
+ * Representa uma raça exibida pela interface desktop.
+ */
 // Raça do animal, ligada a uma espécie
 public class Raca {
 

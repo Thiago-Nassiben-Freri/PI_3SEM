@@ -7,6 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Representa uma vacina disponível no catálogo.
+ */
 @Entity
 @Table(name = "vacina")
 public class Vacina {

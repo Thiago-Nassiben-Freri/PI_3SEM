@@ -16,6 +16,9 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 
+/**
+ * Controla a tela de autenticação da interface desktop.
+ */
 public class LoginController {
 
     @FXML

@@ -17,8 +17,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
-// Pop-up só de leitura com o prontuário do animal:
-// dados do animal, telefones do tutor, histórico de vacinas e próximas doses.
+/**
+ * Pop-up de leitura com os dados do prontuário do animal.
+ */
 public class AnimalDetalhesController {
 
     @FXML
@@ -103,7 +104,11 @@ public class AnimalDetalhesController {
         colProxSituacao.setCellValueFactory(c -> new SimpleStringProperty(textoSituacao(c.getValue())));
     }
 
-    // Chamado pela tela de animais logo depois de carregar o pop-up
+    /**
+     * Define o animal cuja informação será exibida no pop-up.
+     *
+     * @param pet animal selecionado pelo usuário
+     */
     public void setPet(Pet pet) {
         lblTitulo.setText("Detalhes de " + pet.getNome());
 

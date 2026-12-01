@@ -9,6 +9,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa uma raça associada a uma espécie.
+ */
 @Entity
 @Table(name = "raca")
 public class Raca {

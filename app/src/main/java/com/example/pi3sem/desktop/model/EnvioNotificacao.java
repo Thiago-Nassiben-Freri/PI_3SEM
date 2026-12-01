@@ -1,6 +1,8 @@
 package com.example.pi3sem.desktop.model;
 
-// Resposta de POST /notificacoes/{id}/enviar: a notificação e o link do WhatsApp
+/**
+ * Representa os dados de uma solicitação de envio de notificação.
+ */
 public class EnvioNotificacao {
 
     private Notificacao notificacao;

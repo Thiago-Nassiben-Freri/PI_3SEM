@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.pi3sem.backend.dto.DashboardDTO;
 import com.example.pi3sem.backend.service.DashboardService;
 
+/**
+ * Expõe os dados consolidados do painel administrativo.
+ */
 @RestController
 @RequestMapping("/dashboard")
 public class DashboardController {

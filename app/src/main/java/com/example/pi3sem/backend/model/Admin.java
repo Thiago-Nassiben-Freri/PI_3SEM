@@ -7,6 +7,9 @@ import jakarta.persistence.MapsId;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa um usuário administrador do sistema.
+ */
 @Entity 
 @Table(name = "admin")
 public class Admin {

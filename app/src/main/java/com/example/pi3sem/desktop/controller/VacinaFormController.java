@@ -14,7 +14,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-// Formulário de vacina do catálogo (pop-up): serve para cadastrar e para editar.
+/**
+ * Formulário desktop para cadastrar ou editar uma vacina.
+ */
 public class VacinaFormController {
 
     @FXML
@@ -39,12 +41,19 @@ public class VacinaFormController {
     // null = novo cadastro; preenchido = edição
     private Vacina vacina;
 
+    /**
+     * Inicializa as opções exibidas pelo formulário.
+     */
     @FXML
     private void initialize() {
         carregarEspecies();
     }
 
-    // Chamado pelo catálogo logo depois de carregar o formulário
+    /**
+     * Preenche o formulário para edição ou prepara um novo cadastro.
+     *
+     * @param vacina vacina a editar, ou {@code null} para criar um novo registro
+     */
     public void setVacina(Vacina vacina) {
         this.vacina = vacina;
         if (vacina == null) {

@@ -11,6 +11,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa um animal cadastrado no sistema.
+ */
 @Entity
 @Table(name = "pet")
 public class Pet {

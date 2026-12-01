@@ -17,7 +17,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-// Formulário de aplicação de vacina (pop-up). Só cadastra, não edita.
+/**
+ * Formulário desktop para registrar uma aplicação de vacina.
+ */
 public class AplicacaoFormController {
 
     @FXML
@@ -41,6 +43,9 @@ public class AplicacaoFormController {
     @FXML
     private Button btnSalvar;
 
+    /**
+     * Inicializa os dados e as listas exibidas no formulário.
+     */
     @FXML
     public void initialize() {
         dtAplicacao.setValue(LocalDate.now()); // a maioria das aplicações é registrada no mesmo dia

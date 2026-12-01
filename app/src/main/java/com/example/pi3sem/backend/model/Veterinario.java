@@ -8,6 +8,9 @@ import jakarta.persistence.MapsId;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa um profissional veterinário cadastrado no sistema.
+ */
 @Entity 
 @Table(name = "veterinario")
 public class Veterinario {

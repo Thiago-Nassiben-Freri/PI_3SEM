@@ -11,6 +11,9 @@ import com.example.pi3sem.backend.model.Vacina;
 import com.example.pi3sem.backend.repository.VacinaEspecieRepository;
 import com.example.pi3sem.backend.repository.VacinaRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas às vacinas.
+ */
 @Service 
 public class VacinaService {
 

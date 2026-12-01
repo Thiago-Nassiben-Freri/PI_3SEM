@@ -7,6 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Representa o tutor responsável por um ou mais pets.
+ */
 @Entity
 @Table(name = "tutor")
 public class Tutor {

@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.pi3sem.backend.model.Admin;
 import com.example.pi3sem.backend.service.AdminService;
 
+/**
+ * Expõe operações administrativas da API.
+ */
 @RestController
 @RequestMapping("/admins")
 public class AdminController {

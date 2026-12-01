@@ -2,6 +2,9 @@ package com.example.pi3sem.desktop.model;
 
 import java.time.LocalDate;
 
+/**
+ * Representa um pet exibido pela interface desktop.
+ */
 // Animal atendido pela clínica
 public class Pet {
 

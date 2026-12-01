@@ -11,6 +11,9 @@ import com.example.pi3sem.backend.model.Vacina;
 import com.example.pi3sem.backend.model.VacinaEspecie;
 import com.example.pi3sem.backend.repository.VacinaEspecieRepository;
 
+/**
+ * Gerencia a associação entre vacinas e espécies.
+ */
 @Service 
 public class VacinaEspecieService {
 

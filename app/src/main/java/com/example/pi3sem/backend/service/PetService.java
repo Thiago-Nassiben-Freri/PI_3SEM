@@ -8,6 +8,9 @@ import com.example.pi3sem.backend.exception.RecursoNaoEncontradoException;
 import com.example.pi3sem.backend.model.Pet;
 import com.example.pi3sem.backend.repository.PetRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas aos pets.
+ */
 @Service 
 public class PetService {
 
@@ -92,4 +95,4 @@ public class PetService {
         }
     }
 
-}   
+}

@@ -12,6 +12,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa a aplicação de uma vacina em um pet.
+ */
 @Entity
 @Table(name = "aplicacao_vacina")
 public class AplicacaoVacina {
