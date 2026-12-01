@@ -21,7 +21,9 @@ import javafx.scene.control.TableView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-// Tela Agenda: lista os agendamentos do dia escolhido
+/**
+ * Controla a tela de agenda e seus agendamentos.
+ */
 public class AgendaController {
     // Tamanho padrão da janela de cadastro, para todos os campos aparecerem sem cortar
     private static final double LARGURA_FORM = 520;

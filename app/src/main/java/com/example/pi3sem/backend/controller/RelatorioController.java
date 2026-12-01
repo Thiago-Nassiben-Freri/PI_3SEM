@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.pi3sem.backend.dto.RelatorioVacinacaoDTO;
 import com.example.pi3sem.backend.service.RelatorioService;
 
+/**
+ * Expõe operações REST relacionadas aos relatórios.
+ */
 @RestController
 @RequestMapping("/relatorios")
 public class RelatorioController {

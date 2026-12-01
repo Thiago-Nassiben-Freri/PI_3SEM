@@ -11,7 +11,9 @@ import com.example.pi3sem.backend.repository.PetRepository;
 import com.example.pi3sem.backend.repository.TutorRepository;
 import com.example.pi3sem.backend.repository.VacinaRepository;
 
-// Monta o resumo da tela de Visão Geral
+/**
+ * Produz os dados consolidados apresentados no painel.
+ */
 @Service
 public class DashboardService {
 

@@ -21,6 +21,9 @@ import com.example.pi3sem.backend.model.StatusNotificacao;
 import com.example.pi3sem.backend.model.TipoNotificacao;
 import com.example.pi3sem.backend.service.NotificacaoService;
 
+/**
+ * Expõe operações REST relacionadas às notificações.
+ */
 @RestController
 @RequestMapping("/notificacoes")
 public class NotificacaoController {

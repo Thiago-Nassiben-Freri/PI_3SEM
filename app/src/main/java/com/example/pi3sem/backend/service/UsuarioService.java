@@ -10,6 +10,9 @@ import com.example.pi3sem.backend.model.Usuario;
 import com.example.pi3sem.backend.repository.AdminRepository;
 import com.example.pi3sem.backend.repository.UsuarioRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas aos usuários.
+ */
 @Service
 public class UsuarioService {
 

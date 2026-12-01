@@ -9,6 +9,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa um telefone cadastrado para um tutor.
+ */
 @Entity 
 @Table(name = "telefone")
 public class Telefone {

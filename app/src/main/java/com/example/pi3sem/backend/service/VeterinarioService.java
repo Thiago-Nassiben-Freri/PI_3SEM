@@ -10,6 +10,9 @@ import com.example.pi3sem.backend.model.Usuario;
 import com.example.pi3sem.backend.model.Veterinario;
 import com.example.pi3sem.backend.repository.VeterinarioRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas aos veterinários.
+ */
 @Service
 public class VeterinarioService {
 

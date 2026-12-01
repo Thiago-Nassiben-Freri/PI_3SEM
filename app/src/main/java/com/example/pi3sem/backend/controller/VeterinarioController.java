@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.pi3sem.backend.model.Veterinario;
 import com.example.pi3sem.backend.service.VeterinarioService;
 
+/**
+ * Expõe operações REST relacionadas aos veterinários.
+ */
 @RestController
 @RequestMapping("/veterinarios")
 public class VeterinarioController {

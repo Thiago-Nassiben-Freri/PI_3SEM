@@ -21,6 +21,9 @@ import com.example.pi3sem.backend.model.StatusAgendamento;
 import com.example.pi3sem.backend.service.AgendamentoService;
 import com.example.pi3sem.backend.service.AplicacaoVacinaService;
 
+/**
+ * Expõe operações REST relacionadas aos agendamentos.
+ */
 @RestController
 @RequestMapping("/agendamentos")
 public class AgendamentoController {

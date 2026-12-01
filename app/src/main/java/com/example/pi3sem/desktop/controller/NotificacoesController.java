@@ -18,8 +18,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 
-// Tela Notificações: lista os lembretes e envia pelo WhatsApp
-// (envio automático pela WhatsApp Cloud API ou, no modo link, abrindo o WhatsApp Web)
+/**
+ * Controla a geração, consulta e envio de notificações na interface desktop.
+ */
 public class NotificacoesController {
 
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -57,6 +58,9 @@ public class NotificacoesController {
     @FXML
     private Label lblMensagem;
 
+    /**
+     * Inicializa a tabela e os filtros da tela de notificações.
+     */
     @FXML
     public void initialize() {
         colData.setCellValueFactory(c -> new SimpleStringProperty(textoData(c.getValue())));
@@ -97,6 +101,9 @@ public class NotificacoesController {
     }
 
     // Pede para a API criar os lembretes de vacinas próximas, atrasadas e agendamentos
+    /**
+     * Solicita a geração dos lembretes pendentes pela API.
+     */
     @FXML
     public void gerarLembretes() {
         new Thread(() -> {
@@ -132,6 +139,9 @@ public class NotificacoesController {
         btnEnviar.setDisable(jaEnviada);
     }
 
+    /**
+     * Envia a notificação selecionada com a mensagem informada.
+     */
     @FXML
     public void enviar() {
         Notificacao notificacao = tabela.getSelectionModel().getSelectedItem();

@@ -10,6 +10,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
+/**
+ * Associa uma vacina às espécies para as quais ela é aplicável.
+ */
 @Entity
 @Table(name = "vacina_especie", uniqueConstraints = {@UniqueConstraint(columnNames = {"fk_vacina_id", "fk_especie_id"})})
 public class VacinaEspecie {

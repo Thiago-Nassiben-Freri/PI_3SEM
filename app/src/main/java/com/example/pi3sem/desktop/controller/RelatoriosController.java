@@ -16,6 +16,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
+/**
+ * Controla a tela de relatórios de vacinação.
+ */
 // Tela de relatórios: lista as vacinações realizadas, agendadas ou pendentes em um período.
 public class RelatoriosController {
 

@@ -13,6 +13,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Representa um agendamento de atendimento veterinário.
+ */
 @Entity 
 @Table(name = "agendamento")
 public class Agendamento {

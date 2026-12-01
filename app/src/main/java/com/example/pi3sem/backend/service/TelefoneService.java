@@ -9,6 +9,9 @@ import com.example.pi3sem.backend.model.Telefone;
 import com.example.pi3sem.backend.model.Tutor;
 import com.example.pi3sem.backend.repository.TelefoneRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas aos telefones.
+ */
 @Service 
 public class TelefoneService {
 

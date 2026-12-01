@@ -13,6 +13,9 @@ import com.example.pi3sem.backend.model.Vacina;
 import com.example.pi3sem.backend.model.Veterinario;
 import com.example.pi3sem.backend.repository.AgendamentoRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas aos agendamentos.
+ */
 @Service
 public class AgendamentoService {
 

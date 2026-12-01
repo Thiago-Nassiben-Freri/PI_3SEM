@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.pi3sem.backend.model.Raca;
 import com.example.pi3sem.backend.service.RacaService;
 
+/**
+ * Expõe operações REST relacionadas às raças.
+ */
 @RestController
 @RequestMapping("/racas")
 public class RacaController {

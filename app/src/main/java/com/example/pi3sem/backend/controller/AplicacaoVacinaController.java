@@ -20,6 +20,9 @@ import com.example.pi3sem.backend.model.AplicacaoVacina;
 import com.example.pi3sem.backend.security.UsuarioAutenticado;
 import com.example.pi3sem.backend.service.AplicacaoVacinaService;
 
+/**
+ * Expõe operações REST relacionadas às aplicações de vacinas.
+ */
 @RestController
 @RequestMapping("/aplicacoes")
 public class AplicacaoVacinaController {

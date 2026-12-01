@@ -6,6 +6,9 @@ import com.example.pi3sem.backend.exception.RecursoNaoEncontradoException;
 import com.example.pi3sem.backend.model.Especie;
 import com.example.pi3sem.backend.repository.EspecieRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas às espécies.
+ */
 @Service
 public class EspecieService {
 

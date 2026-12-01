@@ -26,8 +26,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-// Tela de listagem de animais: busca por nome, filtro de espécie,
-// novo, editar, excluir e detalhes (prontuário).
+/**
+ * Controla a tela de consulta e gerenciamento de animais.
+ */
 public class AnimaisController {
     // Tamanho padrão da janela de cadastro, para todos os campos aparecerem sem cortar
     private static final double LARGURA_FORM = 520;

@@ -8,6 +8,9 @@ import com.example.pi3sem.backend.exception.RecursoNaoEncontradoException;
 import com.example.pi3sem.backend.model.Raca;
 import com.example.pi3sem.backend.repository.RacaRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas às raças.
+ */
 @Service 
 public class RacaService {
 

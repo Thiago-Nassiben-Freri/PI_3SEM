@@ -18,7 +18,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-// Tela Início: mostra o resumo do dia (GET /dashboard/resumo)
+/**
+ * Controla a tela inicial da interface desktop.
+ */
 public class InicioController {
 
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");

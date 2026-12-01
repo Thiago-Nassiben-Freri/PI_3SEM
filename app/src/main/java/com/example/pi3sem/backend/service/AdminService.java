@@ -8,6 +8,9 @@ import com.example.pi3sem.backend.model.Admin;
 import com.example.pi3sem.backend.model.Usuario;
 import com.example.pi3sem.backend.repository.AdminRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas a administradores.
+ */
 @Service
 public class AdminService {
 

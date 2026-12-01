@@ -21,6 +21,9 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 // Formulário de agendamento: cria um novo (agendamento == null) ou edita um existente
+/**
+ * Controla o formulário de criação e edição de agendamentos.
+ */
 public class AgendamentoFormController {
 
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");

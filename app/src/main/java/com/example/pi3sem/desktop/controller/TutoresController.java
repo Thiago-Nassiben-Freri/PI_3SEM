@@ -25,7 +25,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-// Tela de listagem de tutores: busca, novo, editar e excluir.
+/**
+ * Controla a tela de consulta e gerenciamento de tutores.
+ */
 public class TutoresController {
     // Tamanho padrão da janela de cadastro, para todos os campos aparecerem sem cortar
     private static final double LARGURA_FORM = 520;

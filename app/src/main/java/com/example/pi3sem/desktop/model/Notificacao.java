@@ -2,6 +2,9 @@ package com.example.pi3sem.desktop.model;
 
 import java.time.LocalDate;
 
+/**
+ * Representa uma notificação exibida pela interface desktop.
+ */
 // Notificação (lembrete) para um tutor
 // tipo: LEMBRETE_AGENDAMENTO, PROXIMA_DOSE, DOSE_ATRASADA ou OUTRO
 // canal: WHATSAPP, EMAIL ou SMS | status: PENDENTE, ENVIADA ou FALHA

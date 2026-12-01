@@ -15,7 +15,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-// Formulário de animal (pop-up): serve para cadastrar e para editar.
+/**
+ * Formulário desktop para cadastrar ou editar um animal.
+ */
 public class AnimalFormController {
 
     @FXML
@@ -63,7 +65,11 @@ public class AnimalFormController {
         carregarEspecies();
     }
 
-    // Chamado pela tela de animais logo depois de carregar o formulário
+    /**
+     * Preenche o formulário para edição ou deixa-o vazio para um novo cadastro.
+     *
+     * @param pet animal a editar, ou {@code null} para criar um novo registro
+     */
     public void setPet(Pet pet) {
         this.pet = pet;
         if (pet == null) {

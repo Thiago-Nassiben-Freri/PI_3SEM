@@ -12,6 +12,9 @@ import com.example.pi3sem.backend.repository.AdminRepository;
 import com.example.pi3sem.backend.repository.UsuarioRepository;
 import com.example.pi3sem.backend.repository.VeterinarioRepository;
 
+/**
+ * Carrega os dados de autenticação de usuários cadastrados.
+ */
 // Carrega o usuário pelo login para o Spring Security (usado no HTTP Basic e no /auth/login)
 @Service
 public class PetvaxUserDetailsService implements UserDetailsService {

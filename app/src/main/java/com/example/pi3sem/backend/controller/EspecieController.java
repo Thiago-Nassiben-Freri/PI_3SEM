@@ -18,6 +18,9 @@ import com.example.pi3sem.backend.service.EspecieService;
 import com.example.pi3sem.backend.service.RacaService;
 import com.example.pi3sem.backend.service.VacinaEspecieService;
 
+/**
+ * Expõe operações REST relacionadas às espécies.
+ */
 @RestController
 @RequestMapping("/especies")
 public class EspecieController {

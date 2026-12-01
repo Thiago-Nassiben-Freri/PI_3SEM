@@ -2,6 +2,9 @@ package com.example.pi3sem.desktop.model;
 
 import java.time.LocalDate;
 
+/**
+ * Representa uma linha do relatório de vacinação.
+ */
 // Linha do relatório de vacinações (GET /relatorios/vacinacoes)
 // situacao: REALIZADA, AGENDADA ou PENDENTE
 public class RelatorioVacinacao {

@@ -7,6 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Representa uma espécie de animal.
+ */
 @Entity
 @Table(name = "especie")
 public class Especie {

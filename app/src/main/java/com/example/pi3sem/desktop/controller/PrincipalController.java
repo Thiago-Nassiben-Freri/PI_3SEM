@@ -16,7 +16,9 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Font;
 
-// Controla o menu lateral: cada botão carrega uma tela no centro da janela
+/**
+ * Controla a janela principal e a navegação da interface desktop.
+ */
 public class PrincipalController {
 
     private static final String ESTILO_BOTAO = "-fx-background-color: transparent;";

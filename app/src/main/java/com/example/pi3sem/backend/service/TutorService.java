@@ -8,6 +8,9 @@ import com.example.pi3sem.backend.model.Tutor;
 import com.example.pi3sem.backend.repository.TelefoneRepository;
 import com.example.pi3sem.backend.repository.TutorRepository;
 
+/**
+ * Centraliza as regras de negócio relacionadas aos tutores.
+ */
 @Service
 public class TutorService {
 

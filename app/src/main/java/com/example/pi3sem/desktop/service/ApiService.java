@@ -12,10 +12,9 @@ import com.example.pi3sem.desktop.model.UsuarioLogado;
 
 import tools.jackson.databind.ObjectMapper;
 
-// Faz as chamadas HTTP para a API do PetVax.
-// Todas as telas usam esta classe. Exemplo de uso numa tela:
-//   String json = ApiService.get("/tutores");
-//   Tutor[] tutores = ApiService.getMapper().readValue(json, Tutor[].class);
+/**
+ * Centraliza as chamadas HTTP realizadas pela interface desktop.
+ */
 public class ApiService {
 
     // Desenvolvimento local: use o backend da máquina local.

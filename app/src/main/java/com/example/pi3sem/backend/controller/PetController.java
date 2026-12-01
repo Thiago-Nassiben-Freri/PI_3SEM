@@ -21,6 +21,9 @@ import com.example.pi3sem.backend.service.AplicacaoVacinaService;
 import com.example.pi3sem.backend.service.PetService;
 import com.example.pi3sem.backend.service.ProntuarioService;
 
+/**
+ * Expõe operações REST relacionadas aos pets.
+ */
 @RestController
 @RequestMapping("/pets")
 public class PetController {
